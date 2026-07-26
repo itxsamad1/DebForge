@@ -26,10 +26,10 @@ PORT_RANGE = range(47114, 47145)
 
 
 def find_free_port(preferred: int = 0) -> int:
-    candidates = [preferred] if preferred else list(PORT_RANGE)
+    candidates = list(PORT_RANGE)
+    if preferred > 0:
+        candidates = [preferred] + [p for p in candidates if p != preferred]
     for port in candidates:
-        if port <= 0:
-            continue
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
