@@ -256,7 +256,7 @@
     });
 
     if (!visible.length) {
-      el.appGroups.innerHTML = '<div class="empty-state">No apps match “‘ + escapeHtml(searchTerm) + '”.</div>';
+      el.appGroups.innerHTML = '<div class="empty-state">No apps match &quot;' + escapeHtml(searchTerm) + '&quot;.</div>';
       return;
     }
 
