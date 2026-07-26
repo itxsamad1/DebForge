@@ -1,0 +1,52 @@
+{
+  "presets": [
+    {
+      "key": "essentials",
+      "name": "Essentials",
+      "description": "Baseline tools every Debian desktop needs.",
+      "apps": ["git", "curl", "wget", "build-essential", "ca-certificates", "htop", "unzip", "firefox-flatpak", "flatpak"]
+    },
+    {
+      "key": "web",
+      "name": "Web Dev",
+      "description": "Node via nvm, editor, API client, browsers.",
+      "apps": ["git", "github-cli", "nvm-node", "vscode", "curl", "jq", "postman", "chrome", "firefox-flatpak"]
+    },
+    {
+      "key": "mobile",
+      "name": "Android / Mobile",
+      "description": "Android Studio with JDK wired up.",
+      "apps": ["git", "openjdk-21", "android-studio", "vscode", "curl"]
+    },
+    {
+      "key": "python-ai",
+      "name": "Python & AI",
+      "description": "Python toolchain plus local model runner.",
+      "apps": ["git", "python3", "uv", "vscode", "ollama", "build-essential"]
+    },
+    {
+      "key": "backend",
+      "name": "Backend & DevOps",
+      "description": "Containers, Kubernetes, cloud CLIs and databases.",
+      "apps": ["git", "docker-ce", "kubectl", "helm", "terraform", "postgresql", "redis", "dbeaver"]
+    },
+    {
+      "key": "ai-agents",
+      "name": "AI Agents",
+      "description": "Coding agents and CLI tools.",
+      "apps": ["git", "nvm-node", "claude-code", "gemini-cli", "vscode"]
+    },
+    {
+      "key": "security",
+      "name": "Security Toolkit",
+      "description": "Useful on Ubuntu too — staples for Kali/Parrot workflows.",
+      "apps": ["git", "nmap", "wireshark", "tcpdump", "john", "hashcat", "sqlmap", "hydra", "curl", "jq"]
+    },
+    {
+      "key": "media",
+      "name": "Design & Media",
+      "description": "Editing, capture and encoding.",
+      "apps": ["obs-studio", "gimp", "inkscape", "vlc", "ffmpeg", "handbrake"]
+    }
+  ]
+}

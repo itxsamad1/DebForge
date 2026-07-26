@@ -1,0 +1,679 @@
+{
+  "categories": [
+    { "id": "editors", "name": "Editors & IDEs", "icon": "code" },
+    { "id": "runtimes", "name": "Languages & Runtimes", "icon": "terminal" },
+    { "id": "vcs", "name": "Version Control", "icon": "branch" },
+    { "id": "shells", "name": "Terminals & Shells", "icon": "prompt" },
+    { "id": "cloud", "name": "Containers & Cloud", "icon": "cloud" },
+    { "id": "databases", "name": "Databases", "icon": "database" },
+    { "id": "api", "name": "API & Networking", "icon": "plug" },
+    { "id": "ai", "name": "AI & Local Models", "icon": "spark" },
+    { "id": "cli", "name": "AI CLIs & Agents", "icon": "bot" },
+    { "id": "security", "name": "Security & Pentest", "icon": "shield" },
+    { "id": "design", "name": "Design & Media", "icon": "palette" },
+    { "id": "browsers", "name": "Browsers", "icon": "globe" },
+    { "id": "utilities", "name": "Utilities", "icon": "tools" },
+    { "id": "comms", "name": "Communication", "icon": "chat" }
+  ],
+  "apps": [
+    {
+      "key": "vscode",
+      "name": "Visual Studio Code",
+      "kind": "script",
+      "command": "vscode",
+      "category": "editors",
+      "description": "Microsoft's extensible code editor (official .deb).",
+      "popular": true,
+      "postInstall": ["vscode-extensions"],
+      "detect": { "cmd": "code" }
+    },
+    {
+      "key": "cursor",
+      "name": "Cursor",
+      "kind": "manual",
+      "url": "https://cursor.com/download",
+      "category": "editors",
+      "description": "AI-first code editor. Download the Linux AppImage or .deb from the site.",
+      "popular": true,
+      "notes": "No stable apt/Flatpak id yet — opens the official download page.",
+      "detect": { "cmd": "cursor" }
+    },
+    {
+      "key": "android-studio",
+      "name": "Android Studio",
+      "kind": "flatpak",
+      "id": "com.google.AndroidStudio",
+      "category": "editors",
+      "description": "Official IDE for Android development.",
+      "popular": true,
+      "after": ["openjdk-21"],
+      "postInstall": ["android-env"],
+      "detect": { "flatpak": "com.google.AndroidStudio" }
+    },
+    {
+      "key": "neovim",
+      "name": "Neovim",
+      "kind": "apt",
+      "packages": ["neovim"],
+      "category": "editors",
+      "description": "Modern Vim, terminal based.",
+      "detect": { "cmd": "nvim", "packages": ["neovim"] }
+    },
+    {
+      "key": "sublime-text",
+      "name": "Sublime Text",
+      "kind": "flatpak",
+      "id": "com.sublimetext.three",
+      "category": "editors",
+      "description": "Fast native text editor.",
+      "detect": { "flatpak": "com.sublimetext.three" }
+    },
+    {
+      "key": "intellij-community",
+      "name": "IntelliJ IDEA Community",
+      "kind": "flatpak",
+      "id": "com.jetbrains.IntelliJ-IDEA-Community",
+      "category": "editors",
+      "description": "Java and Kotlin IDE.",
+      "after": ["openjdk-21"],
+      "detect": { "flatpak": "com.jetbrains.IntelliJ-IDEA-Community" }
+    },
+    {
+      "key": "pycharm-community",
+      "name": "PyCharm Community",
+      "kind": "flatpak",
+      "id": "com.jetbrains.PyCharm-Community",
+      "category": "editors",
+      "description": "Python IDE from JetBrains.",
+      "detect": { "flatpak": "com.jetbrains.PyCharm-Community" }
+    },
+
+    {
+      "key": "nvm-node",
+      "name": "Node.js via nvm (LTS)",
+      "kind": "script",
+      "command": "nvm-node",
+      "category": "runtimes",
+      "description": "Installs nvm for the invoking user and the latest Node LTS + corepack.",
+      "popular": true,
+      "postInstall": ["enable-corepack"],
+      "notes": "Preferred over distro node packages which lag LTS.",
+      "detect": { "cmd": "node" }
+    },
+    {
+      "key": "python3",
+      "name": "Python 3 + pip + venv",
+      "kind": "apt",
+      "packages": ["python3", "python3-pip", "python3-venv", "python3-dev"],
+      "category": "runtimes",
+      "description": "Distro Python with pip and venv.",
+      "popular": true,
+      "detect": { "cmd": "python3", "packages": ["python3"] }
+    },
+    {
+      "key": "uv",
+      "name": "uv",
+      "kind": "script",
+      "command": "uv",
+      "category": "runtimes",
+      "description": "Extremely fast Python package and project manager (Astral).",
+      "detect": { "cmd": "uv" }
+    },
+    {
+      "key": "openjdk-21",
+      "name": "OpenJDK 21",
+      "kind": "apt",
+      "packages": ["openjdk-21-jdk"],
+      "category": "runtimes",
+      "description": "Long-term-support OpenJDK.",
+      "popular": true,
+      "postInstall": ["java-home"],
+      "detect": { "cmd": "java", "packages": ["openjdk-21-jdk"] }
+    },
+    {
+      "key": "openjdk-17",
+      "name": "OpenJDK 17",
+      "kind": "apt",
+      "packages": ["openjdk-17-jdk"],
+      "category": "runtimes",
+      "description": "Previous LTS JDK for older Android/Gradle builds.",
+      "detect": { "packages": ["openjdk-17-jdk"] }
+    },
+    {
+      "key": "golang",
+      "name": "Go",
+      "kind": "apt",
+      "packages": ["golang-go"],
+      "category": "runtimes",
+      "description": "Go toolchain from distro repos.",
+      "detect": { "cmd": "go", "packages": ["golang-go"] }
+    },
+    {
+      "key": "rustup",
+      "name": "Rust (rustup)",
+      "kind": "script",
+      "command": "rustup",
+      "category": "runtimes",
+      "description": "Official rustup installer — cargo and rustc.",
+      "detect": { "cmd": "rustc" }
+    },
+    {
+      "key": "dotnet-sdk",
+      "name": ".NET SDK",
+      "kind": "script",
+      "command": "dotnet-sdk",
+      "category": "runtimes",
+      "description": "Microsoft .NET SDK via official package feed.",
+      "detect": { "cmd": "dotnet" }
+    },
+
+    {
+      "key": "git",
+      "name": "Git",
+      "kind": "apt",
+      "packages": ["git"],
+      "category": "vcs",
+      "description": "Distributed version control.",
+      "popular": true,
+      "postInstall": ["git-config"],
+      "detect": { "cmd": "git", "packages": ["git"] }
+    },
+    {
+      "key": "github-cli",
+      "name": "GitHub CLI",
+      "kind": "script",
+      "command": "github-cli",
+      "category": "vcs",
+      "description": "Official gh CLI from GitHub's apt repo.",
+      "popular": true,
+      "detect": { "cmd": "gh" }
+    },
+    {
+      "key": "git-lfs",
+      "name": "Git LFS",
+      "kind": "apt",
+      "packages": ["git-lfs"],
+      "category": "vcs",
+      "description": "Large file support for Git.",
+      "detect": { "cmd": "git-lfs", "packages": ["git-lfs"] }
+    },
+
+    {
+      "key": "zsh",
+      "name": "Zsh",
+      "kind": "apt",
+      "packages": ["zsh"],
+      "category": "shells",
+      "description": "Powerful interactive shell.",
+      "detect": { "cmd": "zsh", "packages": ["zsh"] }
+    },
+    {
+      "key": "fish",
+      "name": "Fish shell",
+      "kind": "apt",
+      "packages": ["fish"],
+      "category": "shells",
+      "description": "Friendly interactive shell.",
+      "detect": { "cmd": "fish", "packages": ["fish"] }
+    },
+    {
+      "key": "tmux",
+      "name": "tmux",
+      "kind": "apt",
+      "packages": ["tmux"],
+      "category": "shells",
+      "description": "Terminal multiplexer.",
+      "detect": { "cmd": "tmux", "packages": ["tmux"] }
+    },
+    {
+      "key": "build-essential",
+      "name": "build-essential",
+      "kind": "apt",
+      "packages": ["build-essential", "pkg-config", "cmake"],
+      "category": "shells",
+      "description": "gcc/g++/make and common build tools.",
+      "popular": true,
+      "detect": { "packages": ["build-essential"] }
+    },
+
+    {
+      "key": "docker-ce",
+      "name": "Docker Engine (CE)",
+      "kind": "script",
+      "command": "docker-ce",
+      "category": "cloud",
+      "description": "Official Docker CE + Compose plugin; adds your user to the docker group.",
+      "popular": true,
+      "postInstall": ["docker-group"],
+      "notes": "Uses Docker's apt repo — better than the snap.",
+      "detect": { "cmd": "docker" }
+    },
+    {
+      "key": "kubectl",
+      "name": "kubectl",
+      "kind": "script",
+      "command": "kubectl",
+      "category": "cloud",
+      "description": "Kubernetes command-line tool (official apt).",
+      "detect": { "cmd": "kubectl" }
+    },
+    {
+      "key": "helm",
+      "name": "Helm",
+      "kind": "script",
+      "command": "helm",
+      "category": "cloud",
+      "description": "Kubernetes package manager.",
+      "detect": { "cmd": "helm" }
+    },
+    {
+      "key": "terraform",
+      "name": "Terraform",
+      "kind": "script",
+      "command": "terraform",
+      "category": "cloud",
+      "description": "Infrastructure as code (HashiCorp apt).",
+      "detect": { "cmd": "terraform" }
+    },
+
+    {
+      "key": "postgresql",
+      "name": "PostgreSQL",
+      "kind": "apt",
+      "packages": ["postgresql", "postgresql-contrib"],
+      "category": "databases",
+      "description": "Relational database from distro packages.",
+      "popular": true,
+      "detect": { "cmd": "psql", "packages": ["postgresql"] }
+    },
+    {
+      "key": "redis",
+      "name": "Redis",
+      "kind": "apt",
+      "packages": ["redis-server"],
+      "category": "databases",
+      "description": "In-memory data store.",
+      "detect": { "cmd": "redis-server", "packages": ["redis-server"] }
+    },
+    {
+      "key": "mysql",
+      "name": "MySQL Server",
+      "kind": "apt",
+      "packages": ["mysql-server"],
+      "category": "databases",
+      "description": "MySQL database server.",
+      "detect": { "packages": ["mysql-server"] }
+    },
+    {
+      "key": "sqlite",
+      "name": "SQLite",
+      "kind": "apt",
+      "packages": ["sqlite3"],
+      "category": "databases",
+      "description": "Embedded SQL database CLI.",
+      "detect": { "cmd": "sqlite3", "packages": ["sqlite3"] }
+    },
+    {
+      "key": "dbeaver",
+      "name": "DBeaver Community",
+      "kind": "flatpak",
+      "id": "io.dbeaver.DBeaverCommunity",
+      "category": "databases",
+      "description": "Universal database GUI.",
+      "detect": { "flatpak": "io.dbeaver.DBeaverCommunity" }
+    },
+
+    {
+      "key": "curl",
+      "name": "curl",
+      "kind": "apt",
+      "packages": ["curl"],
+      "category": "api",
+      "description": "Transfer data with URLs.",
+      "popular": true,
+      "detect": { "cmd": "curl", "packages": ["curl"] }
+    },
+    {
+      "key": "wget",
+      "name": "wget",
+      "kind": "apt",
+      "packages": ["wget"],
+      "category": "api",
+      "description": "Non-interactive network downloader.",
+      "detect": { "cmd": "wget", "packages": ["wget"] }
+    },
+    {
+      "key": "httpie",
+      "name": "HTTPie",
+      "kind": "apt",
+      "packages": ["httpie"],
+      "category": "api",
+      "description": "Human-friendly HTTP client.",
+      "detect": { "cmd": "http", "packages": ["httpie"] }
+    },
+    {
+      "key": "postman",
+      "name": "Postman",
+      "kind": "flatpak",
+      "id": "com.getpostman.Postman",
+      "category": "api",
+      "description": "API development platform.",
+      "detect": { "flatpak": "com.getpostman.Postman" }
+    },
+
+    {
+      "key": "ollama",
+      "name": "Ollama",
+      "kind": "script",
+      "command": "ollama",
+      "category": "ai",
+      "description": "Run local LLMs with a simple CLI.",
+      "popular": true,
+      "detect": { "cmd": "ollama" }
+    },
+
+    {
+      "key": "claude-code",
+      "name": "Claude Code",
+      "kind": "script",
+      "command": "claude-code",
+      "category": "cli",
+      "description": "Anthropic's coding agent CLI (npm global via nvm Node).",
+      "after": ["nvm-node"],
+      "notes": "Requires Node from nvm-node.",
+      "detect": { "cmd": "claude" }
+    },
+    {
+      "key": "gemini-cli",
+      "name": "Gemini CLI",
+      "kind": "script",
+      "command": "gemini-cli",
+      "category": "cli",
+      "description": "Google Gemini command-line tool.",
+      "after": ["nvm-node"],
+      "detect": { "cmd": "gemini" }
+    },
+
+    {
+      "key": "nmap",
+      "name": "Nmap",
+      "kind": "apt",
+      "packages": ["nmap"],
+      "category": "security",
+      "description": "Network discovery and security auditing.",
+      "detect": { "cmd": "nmap", "packages": ["nmap"] }
+    },
+    {
+      "key": "wireshark",
+      "name": "Wireshark",
+      "kind": "apt",
+      "packages": ["wireshark"],
+      "category": "security",
+      "description": "Network protocol analyzer.",
+      "notes": "May prompt for non-root capture group during install.",
+      "detect": { "cmd": "wireshark", "packages": ["wireshark"] }
+    },
+    {
+      "key": "tcpdump",
+      "name": "tcpdump",
+      "kind": "apt",
+      "packages": ["tcpdump"],
+      "category": "security",
+      "description": "Command-line packet analyzer.",
+      "detect": { "cmd": "tcpdump", "packages": ["tcpdump"] }
+    },
+    {
+      "key": "john",
+      "name": "John the Ripper",
+      "kind": "apt",
+      "packages": ["john"],
+      "category": "security",
+      "description": "Password cracking tool.",
+      "detect": { "cmd": "john", "packages": ["john"] }
+    },
+    {
+      "key": "hashcat",
+      "name": "Hashcat",
+      "kind": "apt",
+      "packages": ["hashcat"],
+      "category": "security",
+      "description": "Advanced password recovery.",
+      "detect": { "cmd": "hashcat", "packages": ["hashcat"] }
+    },
+    {
+      "key": "sqlmap",
+      "name": "sqlmap",
+      "kind": "apt",
+      "packages": ["sqlmap"],
+      "category": "security",
+      "description": "Automatic SQL injection tool.",
+      "detect": { "cmd": "sqlmap", "packages": ["sqlmap"] }
+    },
+    {
+      "key": "hydra",
+      "name": "Hydra",
+      "kind": "apt",
+      "packages": ["hydra"],
+      "category": "security",
+      "description": "Network logon cracker.",
+      "detect": { "cmd": "hydra", "packages": ["hydra"] }
+    },
+    {
+      "key": "burpsuite",
+      "name": "Burp Suite Community",
+      "kind": "manual",
+      "url": "https://portswigger.net/burp/communitydownload",
+      "category": "security",
+      "description": "Web security testing platform (manual installer).",
+      "detect": { "cmd": "burpsuite" }
+    },
+
+    {
+      "key": "obs-studio",
+      "name": "OBS Studio",
+      "kind": "flatpak",
+      "id": "com.obsproject.Studio",
+      "category": "design",
+      "description": "Streaming and recording.",
+      "detect": { "flatpak": "com.obsproject.Studio" }
+    },
+    {
+      "key": "vlc",
+      "name": "VLC",
+      "kind": "apt",
+      "packages": ["vlc"],
+      "category": "design",
+      "description": "Media player.",
+      "detect": { "cmd": "vlc", "packages": ["vlc"] }
+    },
+    {
+      "key": "ffmpeg",
+      "name": "FFmpeg",
+      "kind": "apt",
+      "packages": ["ffmpeg"],
+      "category": "design",
+      "description": "Audio/video conversion toolkit.",
+      "detect": { "cmd": "ffmpeg", "packages": ["ffmpeg"] }
+    },
+    {
+      "key": "gimp",
+      "name": "GIMP",
+      "kind": "flatpak",
+      "id": "org.gimp.GIMP",
+      "category": "design",
+      "description": "Image editor.",
+      "detect": { "flatpak": "org.gimp.GIMP" }
+    },
+    {
+      "key": "inkscape",
+      "name": "Inkscape",
+      "kind": "flatpak",
+      "id": "org.inkscape.Inkscape",
+      "category": "design",
+      "description": "Vector graphics editor.",
+      "detect": { "flatpak": "org.inkscape.Inkscape" }
+    },
+    {
+      "key": "handbrake",
+      "name": "HandBrake",
+      "kind": "flatpak",
+      "id": "fr.handbrake.ghb",
+      "category": "design",
+      "description": "Video transcoder.",
+      "detect": { "flatpak": "fr.handbrake.ghb" }
+    },
+
+    {
+      "key": "firefox",
+      "name": "Firefox",
+      "kind": "apt",
+      "packages": ["firefox"],
+      "category": "browsers",
+      "description": "Mozilla Firefox (distro package).",
+      "popular": true,
+      "notes": "On some Ubuntu spins this may be a transitional snap package — Flatpak Firefox is listed separately if you prefer Flathub.",
+      "detect": { "cmd": "firefox", "packages": ["firefox"] }
+    },
+    {
+      "key": "firefox-flatpak",
+      "name": "Firefox (Flatpak)",
+      "kind": "flatpak",
+      "id": "org.mozilla.firefox",
+      "category": "browsers",
+      "description": "Firefox from Flathub — avoids Snap on Ubuntu.",
+      "detect": { "flatpak": "org.mozilla.firefox" }
+    },
+    {
+      "key": "chromium",
+      "name": "Chromium",
+      "kind": "apt",
+      "packages": ["chromium-browser"],
+      "category": "browsers",
+      "description": "Open-source Chromium browser (package name varies by distro).",
+      "notes": "Kali/Parrot may use 'chromium' instead — script falls back.",
+      "detect": { "cmd": "chromium", "packages": ["chromium-browser"] }
+    },
+    {
+      "key": "chrome",
+      "name": "Google Chrome",
+      "kind": "script",
+      "command": "chrome",
+      "category": "browsers",
+      "description": "Google Chrome stable (.deb from Google).",
+      "popular": true,
+      "detect": { "cmd": "google-chrome" }
+    },
+    {
+      "key": "brave",
+      "name": "Brave Browser",
+      "kind": "flatpak",
+      "id": "com.brave.Browser",
+      "category": "browsers",
+      "description": "Privacy-focused Chromium browser.",
+      "detect": { "flatpak": "com.brave.Browser" }
+    },
+
+    {
+      "key": "flatpak",
+      "name": "Flatpak + Flathub",
+      "kind": "apt",
+      "packages": ["flatpak"],
+      "category": "utilities",
+      "description": "Flatpak runtime; DebForge also adds the Flathub remote when needed.",
+      "popular": true,
+      "postInstall": ["flathub-remote"],
+      "detect": { "cmd": "flatpak", "packages": ["flatpak"] }
+    },
+    {
+      "key": "htop",
+      "name": "htop",
+      "kind": "apt",
+      "packages": ["htop"],
+      "category": "utilities",
+      "description": "Interactive process viewer.",
+      "detect": { "cmd": "htop", "packages": ["htop"] }
+    },
+    {
+      "key": "jq",
+      "name": "jq",
+      "kind": "apt",
+      "packages": ["jq"],
+      "category": "utilities",
+      "description": "JSON processor for the shell.",
+      "detect": { "cmd": "jq", "packages": ["jq"] }
+    },
+    {
+      "key": "ripgrep",
+      "name": "ripgrep",
+      "kind": "apt",
+      "packages": ["ripgrep"],
+      "category": "utilities",
+      "description": "Fast recursive search (rg).",
+      "detect": { "cmd": "rg", "packages": ["ripgrep"] }
+    },
+    {
+      "key": "fd",
+      "name": "fd",
+      "kind": "apt",
+      "packages": ["fd-find"],
+      "category": "utilities",
+      "description": "User-friendly find alternative.",
+      "detect": { "packages": ["fd-find"] }
+    },
+    {
+      "key": "unzip",
+      "name": "unzip / zip",
+      "kind": "apt",
+      "packages": ["unzip", "zip"],
+      "category": "utilities",
+      "description": "Archive tools.",
+      "detect": { "cmd": "unzip", "packages": ["unzip"] }
+    },
+    {
+      "key": "ca-certificates",
+      "name": "CA certificates + apt HTTPS",
+      "kind": "apt",
+      "packages": ["ca-certificates", "apt-transport-https", "gnupg"],
+      "category": "utilities",
+      "description": "TLS trust store and apt HTTPS helpers.",
+      "detect": { "packages": ["ca-certificates"] }
+    },
+
+    {
+      "key": "discord",
+      "name": "Discord",
+      "kind": "flatpak",
+      "id": "com.discordapp.Discord",
+      "category": "comms",
+      "description": "Voice and text chat.",
+      "detect": { "flatpak": "com.discordapp.Discord" }
+    },
+    {
+      "key": "slack",
+      "name": "Slack",
+      "kind": "flatpak",
+      "id": "com.slack.Slack",
+      "category": "comms",
+      "description": "Team messaging.",
+      "detect": { "flatpak": "com.slack.Slack" }
+    },
+    {
+      "key": "telegram",
+      "name": "Telegram",
+      "kind": "flatpak",
+      "id": "org.telegram.desktop",
+      "category": "comms",
+      "description": "Telegram Desktop.",
+      "detect": { "flatpak": "org.telegram.desktop" }
+    },
+    {
+      "key": "spotify",
+      "name": "Spotify",
+      "kind": "flatpak",
+      "id": "com.spotify.Client",
+      "category": "comms",
+      "description": "Music streaming.",
+      "detect": { "flatpak": "com.spotify.Client" }
+    }
+  ]
+}
