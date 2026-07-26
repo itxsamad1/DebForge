@@ -50,21 +50,23 @@ def _make_handler(context: dict[str, Any]):
                     return True
             return False
 
+        def _send_bytes(self, status: int, body: bytes, content_type: str) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            self.wfile.write(body)
+
         def _send_json(self, status: int, payload: dict) -> None:
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
-            self.send_header("X-Content-Type-Options", "nosniff")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def _send_bytes(self, status: int, body: bytes, content_type: str) -> None:
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(body)
@@ -121,6 +123,12 @@ def _make_handler(context: dict[str, Any]):
                 return
             data = file_path.read_bytes()
             ctype = mimetypes.guess_type(str(file_path))[0] or "application/octet-stream"
+            if file_path.suffix.lower() == ".js":
+                ctype = "application/javascript; charset=utf-8"
+            elif file_path.suffix.lower() == ".css":
+                ctype = "text/css; charset=utf-8"
+            elif file_path.suffix.lower() == ".html":
+                ctype = "text/html; charset=utf-8"
             self._send_bytes(200, data, ctype)
 
     return Handler

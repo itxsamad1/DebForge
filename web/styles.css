@@ -19,8 +19,8 @@
   --err-soft: rgba(239, 95, 107, 0.14);
   --radius: 14px;
   --shadow: 0 20px 56px rgba(0, 0, 0, 0.58);
-  --font: "Outfit", "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", "Cascadia Mono", "Consolas", monospace;
+  --font: "Outfit", "Segoe UI", "Ubuntu", sans-serif;
+  --mono: "IBM Plex Mono", "Ubuntu Mono", "Cascadia Mono", "Consolas", monospace;
 }
 
 * { box-sizing: border-box; }

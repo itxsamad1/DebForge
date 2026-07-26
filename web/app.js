@@ -538,9 +538,11 @@
   if (!token) {
     showBanner('Missing session token. Launch DebForge with <code>./DebForge.sh</code>.', 'err');
     el.installBtn.disabled = true;
+    el.appGroups.innerHTML = '<div class="empty-state">Missing session token.</div>';
   } else {
     loadCatalog().then(function () { return loadInstalled(false); }).catch(function (err) {
       showBanner(escapeHtml(err.message || 'Failed to load catalog'), 'err');
+      el.appGroups.innerHTML = '<div class="empty-state">Could not load catalog. Check the DebForge terminal, then refresh.</div>';
     });
   }
 })();
