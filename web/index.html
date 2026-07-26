@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DebForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="/assets/logo-mark.png" width="48" height="48" alt="DebForge">
+      <div>
+        <h1>DebForge</h1>
+        <p class="brand-sub">Forge your perfect Debian desktop</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search apps…" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+      <button type="button" class="ghost-btn" id="refresh-installed">Rescan</button>
+    </div>
+  </header>
+
+  <div id="banner-area"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="category-nav" id="category-nav"></nav>
+      <p class="sidebar-foot"><button type="button" class="link-btn" id="clear-selection">Clear selection</button></p>
+    </aside>
+
+    <main>
+      <section class="presets">
+        <div class="presets-head">
+          <h2>Quick start</h2>
+          <p>Pick a bundle, then adjust anything below.</p>
+        </div>
+        <div class="preset-list" id="preset-list"></div>
+      </section>
+
+      <div id="app-groups">
+        <div class="loading">Loading catalog…</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="selection-bar" id="selection-bar" hidden>
+    <div class="selection-info">
+      <strong id="selection-count">0</strong>
+      <span id="selection-label">apps selected</span>
+      <span class="selection-names" id="selection-names"></span>
+    </div>
+    <div class="selection-actions">
+      <button type="button" class="ghost-btn" id="deselect-all">Deselect all</button>
+      <button type="button" class="ghost-btn" id="configure-btn">Options</button>
+      <button type="button" class="primary-btn" id="install-btn">Install</button>
+    </div>
+  </div>
+
+  <div class="modal" id="options-modal" hidden>
+    <div class="modal-card">
+      <h2>Setup options</h2>
+      <p class="modal-sub">Applied after the matching app finishes installing. All optional.</p>
+
+      <fieldset>
+        <legend>Git identity</legend>
+        <label>Name <input id="opt-git-name" type="text" maxlength="100" autocomplete="name"></label>
+        <label>Email <input id="opt-git-email" type="email" maxlength="200" autocomplete="email"></label>
+        <p class="field-hint">Used for git config. Also sets the default branch to main.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>VS Code extensions</legend>
+        <label>Extension ids
+          <textarea id="opt-vscode-ext" rows="4" placeholder="one publisher.name per line"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="options-close">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-panel" id="progress-panel" hidden>
+    <div class="progress-card">
+      <div class="progress-head">
+        <div>
+          <h2 id="progress-title">Installing</h2>
+          <p class="progress-sub" id="progress-sub">Starting…</p>
+        </div>
+        <button type="button" class="ghost-btn" id="progress-close" hidden>Close</button>
+      </div>
+
+      <div class="progress-meta">
+        <div class="progress-percent-wrap">
+          <div class="progress-percent" id="progress-percent">0%</div>
+          <div class="progress-phase" id="progress-phase">Waiting</div>
+        </div>
+        <div class="progress-times">
+          <span>Elapsed <strong id="progress-elapsed">0s</strong></span>
+          <span>ETA <strong id="progress-eta">—</strong></span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <ul class="progress-steps" id="progress-steps"></ul>
+      <div class="progress-summary" id="progress-summary" hidden></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
