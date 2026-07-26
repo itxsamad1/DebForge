@@ -5,3 +5,15 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+*.egg-info/
+.pytest_cache/
+
+# Local VM test helpers may contain host credentials — keep them out of git.
+tools/sandbox/sync_and_test_vm*.py
+tools/sandbox/final_vm_test.py
+tools/sandbox/run_vm_install_test.py
+tools/sandbox/rerun_vm_test.py
+tools/sandbox/vm_inspect.py
+tools/sandbox/vm_debug_extract.py
+tools/sandbox/vm-start-server.sh
+tools/sandbox/vm-install-smoke.sh

@@ -1,0 +1,3 @@
+# Keep shell scripts Unix-friendly when editing on Windows.
+*.sh text eol=lf
+DebForge.sh text eol=lf
